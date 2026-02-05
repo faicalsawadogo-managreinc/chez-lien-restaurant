@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chez Lien | Cuisine Vietnamienne Authentique — LaSalle, Montréal</title>
+  <meta name="description" content="Chez Lien — Restaurant vietnamien authentique à LaSalle depuis plus de 20 ans. Pho, rouleaux de printemps, vermicelles et plus encore.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --green: #1B4332;
+      --green-light: #2D5F4A;
+      --warm-white: #FAFAF7;
+      --charcoal: #2A2A2A;
+      --charcoal-light: #666666;
+      --accent: #D4A547;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--warm-white);
+      color: var(--charcoal);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ============ NAVIGATION ============ */
+    #navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.3s ease;
+      background: transparent;
+    }
+
+    #navbar.scrolled {
+      background: rgba(250, 250, 247, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(42, 42, 42, 0.08);
+      padding: 0.8rem 2rem;
+    }
+
+    .nav-brand {
+      font-family: 'Newsreader', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--green);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--charcoal-light);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover { color: var(--green); }
+
+    .nav-phone {
+      color: var(--green) !important;
+      padding: 0.5rem 1rem;
+      border: 1px solid rgba(27, 67, 50, 0.2);
+      border-radius: 6px;
+      transition: all 0.2s ease !important;
+    }
+
+    .nav-phone:hover {
+      background: rgba(27, 67, 50, 0.05) !important;
+      border-color: var(--green) !important;
+    }
+
+    .mobile-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .mobile-toggle span {
+      width: 24px;
+      height: 2px;
+      background: var(--charcoal);
+      transition: all 0.3s;
+    }
+
+    /* ============ HERO ============ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-light) 100%);
+      padding: 6rem 2rem 3rem;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .hero-title {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 600;
+      color: var(--warm-white);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-subtitle {
+      font-size: 1.25rem;
+      color: rgba(250, 250, 247, 0.8);
+      max-width: 560px;
+      margin-bottom: 2.5rem;
+      font-weight: 400;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.875rem 1.75rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      text-decoration: none;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--warm-white);
+      color: var(--green);
+    }
+
+    .btn-primary:hover {
+      background: rgba(250, 250, 247, 0.9);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--warm-white);
+      border: 1px solid rgba(250, 250, 247, 0.3);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--warm-white);
+      background: rgba(250, 250, 247, 0.1);
+    }
+
+    /* ============ SECTION COMMONS ============ */
+    section { padding: 5rem 2rem; }
+
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+
+    .section-header { margin-bottom: 3rem; }
+
+    .section-title {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-description {
+      font-size: 1.125rem;
+      color: var(--charcoal-light);
+      max-width: 640px;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .fade-in.visible { opacity: 1; }
+
+    /* ============ ABOUT ============ */
+    .about { background: var(--warm-white); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .about-content p {
+      font-size: 1.0625rem;
+      line-height: 1.75;
+      color: var(--charcoal);
+      margin-bottom: 1.5rem;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .stat-card {
+      padding: 2rem;
+      background: white;
+      border: 1px solid rgba(42, 42, 42, 0.08);
+      border-radius: 12px;
+    }
+
+    .stat-value {
+      font-family: 'Newsreader', serif;
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: var(--green);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 0.875rem;
+      color: var(--charcoal-light);
+      font-weight: 500;
+    }
+
+    /* ============ MENU ============ */
+    .menu {
+      background: white;
+    }
+
+    .menu .section-header { text-align: center; }
+    .menu .section-description { margin: 0 auto; }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+
+    .menu-category {
+      padding: 2.5rem;
+      border: 1px solid rgba(42, 42, 42, 0.08);
+      border-radius: 16px;
+      background: var(--warm-white);
+    }
+
+    .menu-category-title {
+      font-family: 'Newsreader', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 0.5rem;
+    }
+
+    .menu-category-subtitle {
+      font-size: 0.875rem;
+      color: var(--charcoal-light);
+      margin-bottom: 1.5rem;
+    }
+
+    .menu-items { display: flex; flex-direction: column; gap: 1rem; }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(42, 42, 42, 0.05);
+    }
+
+    .menu-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .menu-item-info { flex: 1; }
+
+    .menu-item-name {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      margin-bottom: 0.25rem;
+    }
+
+    .menu-item-desc {
+      font-size: 0.8125rem;
+      color: var(--charcoal-light);
+      line-height: 1.5;
+    }
+
+    .menu-item-price {
+      font-family: 'Newsreader', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--green);
+      white-space: nowrap;
+    }
+
+    .menu-note {
+      text-align: center;
+      margin-top: 2.5rem;
+      font-size: 0.875rem;
+      color: var(--charcoal-light);
+    }
+
+    /* ============ REVIEWS ============ */
+    .reviews { background: var(--warm-white); }
+
+    .reviews .section-header { text-align: center; }
+    .reviews .section-description { margin: 0 auto; }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .review-card {
+      padding: 2rem;
+      background: white;
+      border: 1px solid rgba(42, 42, 42, 0.08);
+      border-radius: 12px;
+    }
+
+    .review-stars {
+      color: var(--accent);
+      font-size: 0.875rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+
+    .review-text {
+      font-size: 0.9375rem;
+      line-height: 1.7;
+      color: var(--charcoal);
+      margin-bottom: 1.5rem;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .review-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: white;
+    }
+
+    .review-author-name {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--charcoal);
+    }
+
+    .review-author-source {
+      font-size: 0.75rem;
+      color: var(--charcoal-light);
+    }
+
+    .reviews-badges {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid rgba(42, 42, 42, 0.08);
+    }
+
+    .reviews-badge { text-align: center; }
+
+    .reviews-badge-score {
+      font-family: 'Newsreader', serif;
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: var(--green);
+      line-height: 1;
+    }
+
+    .reviews-badge-label {
+      font-size: 0.75rem;
+      color: var(--charcoal-light);
+      margin-top: 0.5rem;
+      font-weight: 500;
+    }
+
+    /* ============ LOCATION ============ */
+    .location { background: white; }
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .hours-table { margin-top: 1.5rem; }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.875rem 0;
+      border-bottom: 1px solid rgba(42, 42, 42, 0.05);
+      font-size: 0.9375rem;
+    }
+
+    .hours-row:last-child { border-bottom: none; }
+
+    .hours-day { font-weight: 500; color: var(--charcoal); }
+
+    .hours-time { color: var(--charcoal-light); }
+
+    .location-blocks { margin-top: 1.5rem; }
+
+    .location-block {
+      padding: 1.5rem;
+      background: var(--warm-white);
+      border: 1px solid rgba(42, 42, 42, 0.08);
+      border-radius: 12px;
+      margin-bottom: 1rem;
+    }
+
+    .location-block h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 0.5rem;
+    }
+
+    .location-block p {
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--charcoal-light);
+    }
+
+    .location-block a {
+      color: var(--green);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .location-block a:hover { text-decoration: underline; }
+
+    .map-frame {
+      width: 100%;
+      height: 280px;
+      border: 1px solid rgba(42, 42, 42, 0.08);
+      border-radius: 12px;
+      filter: grayscale(20%);
+    }
+
+    /* ============ CTA ============ */
+    .cta {
+      background: var(--green);
+      text-align: center;
+      padding: 4rem 2rem;
+    }
+
+    .cta-title {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 600;
+      color: var(--warm-white);
+      margin-bottom: 0.75rem;
+    }
+
+    .cta-subtitle {
+      color: rgba(250, 250, 247, 0.7);
+      margin-bottom: 2rem;
+      font-size: 1.0625rem;
+    }
+
+    .cta-phone {
+      font-family: 'Newsreader', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s ease;
+    }
+
+    .cta-phone:hover {
+      color: var(--warm-white);
+    }
+
+    /* ============ FOOTER ============ */
+    footer {
+      background: var(--charcoal);
+      padding: 3.5rem 2rem 2rem;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-family: 'Newsreader', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--warm-white);
+      margin-bottom: 2rem;
+    }
+
+    .footer-nav {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .footer-nav a {
+      color: rgba(250, 250, 247, 0.6);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .footer-nav a:hover { color: var(--warm-white); }
+
+    .footer-social {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+
+    .footer-social a {
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(250, 250, 247, 0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(250, 250, 247, 0.6);
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: all 0.2s ease;
+    }
+
+    .footer-social a:hover {
+      border-color: var(--warm-white);
+      color: var(--warm-white);
+      background: rgba(250, 250, 247, 0.05);
+    }
+
+    .footer-bottom {
+      padding-top: 2rem;
+      border-top: 1px solid rgba(250, 250, 247, 0.1);
+      font-size: 0.75rem;
+      color: rgba(250, 250, 247, 0.4);
+    }
+
+    /* ============ ICON SVGs ============ */
+    .icon {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 900px) {
+      .about-grid,
+      .menu-grid,
+      .location-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .reviews-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .about-stats {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      section { padding: 4rem 1.5rem; }
+
+      #navbar { padding: 1rem 1.5rem; }
+      #navbar.scrolled { padding: 0.7rem 1.5rem; }
+
+      .reviews-badges { gap: 2rem; flex-wrap: wrap; }
+    }
+
+    @media (max-width: 650px) {
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        position: fixed;
+        inset: 0;
+        background: rgba(250, 250, 247, 0.98);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        z-index: 999;
+      }
+
+      .nav-links.open a {
+        font-size: 1.125rem;
+        color: var(--charcoal);
+      }
+
+      .mobile-toggle { display: flex; }
+
+      .hero { padding: 5rem 1.5rem 3rem; }
+
+      .hero-actions { flex-direction: column; }
+      .btn { width: 100%; justify-content: center; max-width: 320px; }
+
+      .about-stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <a href="#" class="nav-brand">Chez Lien</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#notre-histoire" onclick="closeNav()">Notre Histoire</a></li>
+      <li><a href="#menu" onclick="closeNav()">Menu</a></li>
+      <li><a href="#avis" onclick="closeNav()">Avis</a></li>
+      <li><a href="#nous-trouver" onclick="closeNav()">Nous Trouver</a></li>
+      <li><a href="tel:5143640690" class="nav-phone" onclick="closeNav()">(514) 364-0690</a></li>
+    </ul>
+    <div class="mobile-toggle" id="mobileToggle" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">Cuisine vietnamienne<br>authentique à LaSalle</h1>
+      <p class="hero-subtitle">
+        Plus de 20 ans de saveurs traditionnelles. Des recettes familiales préparées avec amour,
+        et l'accueil chaleureux qui fait de chaque visite un moment spécial.
+      </p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn btn-primary">Découvrir le Menu</a>
+        <a href="tel:5143640690" class="btn btn-secondary">Appeler (514) 364-0690</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about" id="notre-histoire">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="fade-in">
+          <h2 class="section-title">Un goût du Viêt Nam au cœur de LaSalle</h2>
+          <div class="about-content">
+            <p>
+              Depuis plus de deux décennies, Chez Lien est un pilier de la scène culinaire de LaSalle.
+              Fondé avec la vision simple de partager les saveurs authentiques du Viêt Nam,
+              notre restaurant est devenu un lieu de rendez-vous incontournable pour les familles
+              et les amoureux de la bonne cuisine.
+            </p>
+            <p>
+              Chaque plat raconte une histoire — celle des marchés de Saigon, des bouillons
+              qui mijotent pendant des heures, des herbes fraîches qui parfument l'air. Chez Lien,
+              nous ne servons pas seulement des repas : nous partageons un héritage culinaire
+              avec chaque bol de phở, chaque rouleau de printemps, chaque vermicelle.
+            </p>
+            <p>
+              Notre équipe vous accueille comme à la maison, avec le sourire et la
+              générosité qui caractérisent l'hospitalité vietnamienne.
+            </p>
+          </div>
+        </div>
+        <div class="fade-in">
+          <div class="about-stats">
+            <div class="stat-card">
+              <div class="stat-value">20+</div>
+              <div class="stat-label">Années d'expérience</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">4.9</div>
+              <div class="stat-label">Note Facebook</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">100%</div>
+              <div class="stat-label">Fait maison</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">Frais</div>
+              <div class="stat-label">Ingrédients du jour</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section class="menu" id="menu">
+    <div class="section-inner">
+      <div class="section-header fade-in">
+        <h2 class="section-title">Nos Spécialités</h2>
+        <p class="section-description">
+          Des recettes authentiques, préparées chaque jour avec des ingrédients frais
+        </p>
+      </div>
+
+      <div class="menu-grid">
+        <div class="menu-category fade-in">
+          <h3 class="menu-category-title">Soupes & Phở</h3>
+          <p class="menu-category-subtitle">L'âme de la cuisine vietnamienne</p>
+          <div class="menu-items">
+            <div class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Phở Bò (Bœuf)</div>
+                <div class="menu-item-desc">Bouillon 12h, boeuf tranché, nouilles de riz, herbes</div>
+              </div>
+              <div class="menu-item-price">16.95$</div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Phở Gà (Poulet)</div>
+                <div class="menu-item-desc">Bouillon de poulet parfumé, cuisses effilochées</div>
+              </div>
+              <div class="menu-item-price">15.95$</div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Soupe Tonkinoise Spéciale</div>
+                <div class="menu-item-desc">Bœuf, boulettes, tripes, tendon</div>
+              </div>
+              <div class="menu-item-price">18.95$</div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Soupe aux Crevettes</div>
+                <div class="menu-item-desc">Crevettes, citronnelle, tomate, ananas</div>
+              </div>
+              <div class="menu-item-price">17.95$</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-category fade-in">
+          <h3 class="menu-category-title">Entrées</h3>
+          <p class="menu-category-subtitle">Pour commencer en beauté</p>
+          <div class="menu-items">
+            <div class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Rouleaux de Printemps (2)</div>
+                <div class="menu-item-desc">Crevettes, porc, vermicelles, laitue, menthe</div>
+              </div>
+              <div class="menu-item-price">7.95$</div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Rouleaux Impériaux (4)</div>
+                <div class="menu-item-desc">Porc, champignons, vermicelles, frits dorés</div>
+              </div>
+              <div class="menu-item-price">8.95$</div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Salade de Papaye Verte</div>
+                <div class="menu-item-desc">Papaye, crevettes séchées, arachides, lime</div>
+              </div>
+              <div class="menu-item-price">9.95$</div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Brochettes de Poulet Satay</div>
+                <div class="menu-item-desc">Poulet mariné, sauce aux arachides</div>
+              </div>
+              <div class="menu-item-price">10.95$</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-category fade-in">
+          <h3 class="menu-category-title">Vermicelles & Riz</h3>
+          <p class="menu-category-subtitle">Plats généreux et savoureux</p>
+          <div class="menu-items">
+            <div class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Vermicelle au Poulet Grillé</div>
+                <div class="menu-item-desc">Nouilles de riz, poulet citronnelle, légumes, sauce</div>
+              </div>
+              <div class="menu-item-price">16.95$</div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Vermicelle aux Crevettes</div>
+                <div class="menu-item-desc">Crevettes grillées, rouleaux impériaux, herbes</div>
+              </div>
+              <div class="menu-item-price">17.95$</div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Bún Bò Huế</div>
+                <div class="menu-item-desc">Bœuf épicé, citronnelle, piment, spécialité du centre</div>
+              </div>
+              <div class="menu-item-price">17.95$</div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Riz Sauté Spécial</div>
+                <div class="menu-item-desc">Crevettes, poulet, légumes, œuf</div>
+              </div>
+              <div class="menu-item-price">16.95$</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-category fade-in">
+          <h3 class="menu-category-title">Plats Sautés</h3>
+          <p class="menu-category-subtitle">Servis avec riz vapeur</p>
+          <div class="menu-items">
+            <div class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Bœuf à la Citronnelle</div>
+                <div class="menu-item-desc">Bœuf sauté, citronnelle, piment, oignons</div>
+              </div>
+              <div class="menu-item-price">18.95$</div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Poulet au Gingembre</div>
+                <div class="menu-item-desc">Poulet sauté, gingembre frais, champignons</div>
+              </div>
+              <div class="menu-item-price">17.95$</div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Crevettes au Cari</div>
+                <div class="menu-item-desc">Crevettes, lait de coco, cari jaune, légumes</div>
+              </div>
+              <div class="menu-item-price">19.95$</div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-info">
+                <div class="menu-item-name">Tofu & Légumes</div>
+                <div class="menu-item-desc">Tofu croustillant, légumes de saison, sauce maison</div>
+              </div>
+              <div class="menu-item-price">15.95$</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="menu-note fade-in">
+        * Menu à titre indicatif. Les prix peuvent varier. Taxes en sus. Appelez-nous pour le menu complet et les plats du jour.
+      </p>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="reviews" id="avis">
+    <div class="section-inner">
+      <div class="section-header fade-in">
+        <h2 class="section-title">Ce que disent nos clients</h2>
+      </div>
+
+      <div class="reviews-grid">
+        <div class="review-card fade-in">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">
+            « Le meilleur phở que j'ai mangé à Montréal, sans exagération. Le bouillon est
+            incroyablement riche et parfumé. On sent que tout est fait avec amour.
+            Un secret bien gardé de LaSalle! »
+          </p>
+          <div class="review-author">
+            <div class="review-avatar">M</div>
+            <div>
+              <div class="review-author-name">Marie-Claude T.</div>
+              <div class="review-author-source">TripAdvisor</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card fade-in">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">
+            « We've been coming here for 15 years. The spring rolls are perfection,
+            the tonkinese soup is unforgettable, and the staff always remembers us.
+            A true neighbourhood gem. »
+          </p>
+          <div class="review-author">
+            <div class="review-avatar">D</div>
+            <div>
+              <div class="review-author-name">David L.</div>
+              <div class="review-author-source">Facebook</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card fade-in">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">
+            « Les rouleaux de printemps sont les meilleurs en ville. Portions généreuses,
+            prix honnêtes, et un service toujours chaleureux. On y retourne chaque semaine
+            sans se lasser. »
+          </p>
+          <div class="review-author">
+            <div class="review-avatar">S</div>
+            <div>
+              <div class="review-author-name">Sophie R.</div>
+              <div class="review-author-source">Yelp</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reviews-badges fade-in">
+        <div class="reviews-badge">
+          <div class="reviews-badge-score">4.9</div>
+          <div class="reviews-badge-label">Facebook</div>
+        </div>
+        <div class="reviews-badge">
+          <div class="reviews-badge-score">4.5</div>
+          <div class="reviews-badge-label">TripAdvisor</div>
+        </div>
+        <div class="reviews-badge">
+          <div class="reviews-badge-score">4.0</div>
+          <div class="reviews-badge-label">Yelp</div>
+        </div>
+        <div class="reviews-badge">
+          <div class="reviews-badge-score">20+</div>
+          <div class="reviews-badge-label">Années</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Location -->
+  <section class="location" id="nous-trouver">
+    <div class="section-inner">
+      <div class="location-grid">
+        <div class="fade-in">
+          <h2 class="section-title">Heures d'Ouverture</h2>
+          <div class="hours-table">
+            <div class="hours-row">
+              <span class="hours-day">Lundi</span>
+              <span class="hours-time">11h00 – 21h00</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Mardi</span>
+              <span class="hours-time">Fermé</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Mercredi</span>
+              <span class="hours-time">11h00 – 21h00</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Jeudi</span>
+              <span class="hours-time">11h00 – 21h00</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Vendredi</span>
+              <span class="hours-time">11h00 – 22h00</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Samedi</span>
+              <span class="hours-time">11h00 – 22h00</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day">Dimanche</span>
+              <span class="hours-time">11h00 – 21h00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="fade-in">
+          <h2 class="section-title">Nous Trouver</h2>
+          <div class="location-blocks">
+            <div class="location-block">
+              <h4>Adresse</h4>
+              <p>
+                8171 Boulevard Newman<br>
+                LaSalle, QC H8N 1Y1<br>
+                Montréal, Québec, Canada
+              </p>
+            </div>
+            <div class="location-block">
+              <h4>Téléphone</h4>
+              <p>
+                <a href="tel:5143640690">(514) 364-0690</a><br>
+                <span style="font-size:0.875rem; color: var(--charcoal-light);">Pour réservation ou commande pour emporter</span>
+              </p>
+            </div>
+            <iframe
+              class="map-frame"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2798.8!2d-73.633!3d45.43!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2z8171+Boulevard+Newman+LaSalle+QC!5e0!3m2!1sfr!2sca!4v1700000000"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Carte - Chez Lien Restaurant">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="fade-in">
+      <h2 class="cta-title">Envie de phở ce soir?</h2>
+      <p class="cta-subtitle">Appelez-nous pour réserver ou commander pour emporter</p>
+      <a href="tel:5143640690" class="cta-phone">(514) 364-0690</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-brand">Chez Lien</div>
+
+    <nav class="footer-nav">
+      <a href="#notre-histoire">Notre Histoire</a>
+      <a href="#menu">Menu</a>
+      <a href="#avis">Avis</a>
+      <a href="#nous-trouver">Nous Trouver</a>
+    </nav>
+
+    <div class="footer-social">
+      <a href="#" aria-label="Facebook">f</a>
+      <a href="#" aria-label="TripAdvisor">TA</a>
+      <a href="#" aria-label="Yelp">Y</a>
+    </div>
+
+    <div class="footer-bottom">
+      © 2026 Chez Lien Restaurant. Tous droits réservés. | 8171 Boulevard Newman, LaSalle, QC
+    </div>
+  </footer>
+
+  <script>
+    // Navbar scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Mobile nav
+    function toggleNav() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+    function closeNav() {
+      document.getElementById('navLinks').classList.remove('open');
+    }
+
+    // Fade-in on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
